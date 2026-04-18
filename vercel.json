@@ -1,0 +1,56 @@
+# APEX-NG Website
+
+Proprietary trading firm website. Built with pure HTML, CSS, and JavaScript — no framework needed.
+
+## Pages included
+- `index.html` — Homepage
+- `pricing.html` — Partner tiers & profit calculator
+- `apply.html` — 3-step partner application form
+- `signals.html` — Signal service subscription page
+- `faq.html` — FAQ with accordion & category filter
+- `contact.html` — Contact form
+- `styles.css` — Shared styles for all pages
+- `vercel.json` — Vercel deployment config
+
+## Deploy to Vercel (free — recommended)
+
+1. Go to github.com and create a free account
+2. Create a new repository called `apexng-site`
+3. Upload all files in this folder to the repository
+4. Go to vercel.com, sign up free, click "New Project"
+5. Import your GitHub repository
+6. Click Deploy — your site is live in under 2 minutes
+7. Your free URL will be: https://apexng-site.vercel.app
+
+## Connect your custom domain (optional)
+1. Buy apex-ng.com at porkbun.com (~$9/yr) or cloudflare.com (~$10/yr)
+2. In Vercel: Settings → Domains → Add domain → type apex-ng.com
+3. Copy the DNS records Vercel shows you
+4. Add those records in your domain registrar's DNS settings
+5. Done — takes under 1 hour to propagate
+
+## Next steps after launch
+- Replace placeholder email (team@apex-ng.com) with your real Zoho Mail address
+- Add your real Stripe payment links to the Apply page buttons
+- Set up Tally.so form and embed or link from apply.html
+- Set up Mailchimp for automated email sequence
+- Add Google Analytics (free) for visitor tracking
+
+## Stripe payment links
+In apply.html, replace the form submission with your Stripe payment links:
+- Tier 1 ($5,000): https://buy.stripe.com/YOUR_TIER1_LINK
+- Tier 2 ($1,500): https://buy.stripe.com/YOUR_TIER2_LINK
+- Tier 3 ($1,500): https://buy.stripe.com/YOUR_TIER3_LINK
+
+## Add Google Analytics (free)
+Paste this before </head> in every HTML file:
+```
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+```
+Replace G-XXXXXXXXXX with your Google Analytics ID.

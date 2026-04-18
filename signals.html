@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Apply to become an APEX-NG partner trader. Takes 5 minutes. Three tiers available.">
+<title>Apply | APEX-NG</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.apply-wrap { max-width: 680px; margin: 0 auto; padding: 48px 24px; }
+.step-bar { display: flex; align-items: center; margin-bottom: 36px; }
+.step-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray-400); }
+.step-item.active { color: var(--blue-mid); font-weight: 600; }
+.step-item.done { color: var(--green-mid); }
+.step-num { width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.step-item.active .step-num { background: var(--blue-mid); color: white; border-color: var(--blue-mid); }
+.step-item.done .step-num { background: var(--green-mid); color: white; border-color: var(--green-mid); }
+.step-line { flex: 1; height: 1px; background: var(--gray-200); margin: 0 10px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.panel-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.panel-sub { font-size: 14px; color: var(--gray-400); margin-bottom: 24px; }
+.tier-opts { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; }
+.tier-opt { border: 2px solid var(--gray-200); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: border-color 0.15s; }
+.tier-opt.sel { border-color: var(--blue-mid); background: var(--blue-light); }
+.tier-opt-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.tier-opt-desc { font-size: 13px; color: var(--gray-400); }
+.tier-opt-price { font-size: 18px; font-weight: 700; color: var(--blue-mid); float: right; margin-top: -24px; }
+.radio-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.radio-pill { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--gray-200); font-size: 13px; cursor: pointer; background: white; color: var(--gray-600); transition: all 0.15s; }
+.radio-pill.sel { background: var(--blue-mid); color: white; border-color: var(--blue-mid); }
+.form-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--gray-100); }
+.btn-back { background: none; border: 1px solid var(--gray-200); color: var(--gray-600); padding: 10px 20px; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; }
+.btn-next { background: var(--blue-mid); color: white; border: none; padding: 11px 28px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; }
+.pay-box { background: var(--gray-100); border-radius: var(--radius-md); padding: 20px; margin-bottom: 20px; }
+.pay-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; }
+.pay-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; border-top: 1px solid var(--gray-200); margin-top: 8px; padding-top: 10px; }
+.pay-methods { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.pay-method { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); cursor: pointer; font-size: 14px; background: white; transition: border-color 0.15s; }
+.pay-method.sel { border-color: var(--blue-mid); background: var(--blue-light); }
+.pay-radio { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--gray-200); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.pay-method.sel .pay-radio { border-color: var(--blue-mid); }
+.pay-method.sel .pay-radio::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--blue-mid); display: block; }
+.success-wrap { text-align: center; padding: 48px 20px; }
+.success-icon { width: 64px; height: 64px; background: var(--green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; }
+.checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--gray-600); margin-bottom: 16px; line-height: 1.5; }
+.checkbox-row input { flex-shrink: 0; margin-top: 2px; accent-color: var(--blue-mid); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">APEX<span>-NG</span></a>
+    <ul class="nav-links">
+      <li><a href="pricing.html">Partner tiers</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="signals.html">Signals</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="apply.html" class="nav-cta">Apply now</a>
+    <button class="nav-mobile-btn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="pricing.html">Partner tiers</a><a href="services.html">Services</a>
+  <a href="signals.html">Signals</a><a href="faq.html">FAQ</a>
+  <a href="about.html">About</a>
+</div>
+
+<div class="apply-wrap">
+
+  <div class="step-bar">
+    <div class="step-item active" id="si1"><div class="step-num" id="sn1">1</div>Your details</div>
+    <div class="step-line"></div>
+    <div class="step-item" id="si2"><div class="step-num" id="sn2">2</div>Background</div>
+    <div class="step-line"></div>
+    <div class="step-item" id="si3"><div class="step-num" id="sn3">3</div>Pay & submit</div>
+  </div>
+
+  <div class="panel active" id="p1">
+    <div class="panel-title">Choose your tier & personal details</div>
+    <div class="panel-sub">Select the partnership path that suits you best, then fill in your details.</div>
+
+    <div style="margin-bottom:20px">
+      <div style="font-size:13px;font-weight:500;color:var(--gray-600);margin-bottom:10px">Select your tier</div>
+      <div class="tier-opts">
+        <div class="tier-opt" id="t1opt" onclick="selTier(1)">
+          <div class="tier-opt-price">$5,000</div>
+          <div class="tier-opt-name">Tier 1 — Starter partner</div>
+          <div class="tier-opt-desc">We fund your $2,000 account · 60% profit to you · No exam</div>
+        </div>
+        <div class="tier-opt sel" id="t2opt" onclick="selTier(2)">
+          <div class="tier-opt-price">$1,500</div>
+          <div class="tier-opt-name">Tier 2 — Full partner ⭐ Most popular</div>
+          <div class="tier-opt-desc">You fund your account (min $1,000) · 70% profit to you · No exam</div>
+        </div>
+        <div class="tier-opt" id="t3opt" onclick="selTier(3)">
+          <div class="tier-opt-price">$1,500</div>
+          <div class="tier-opt-name">Tier 3 — Training track</div>
+          <div class="tier-opt-desc">No capital needed · Trade with our tool · Pathway to Tier 1/2</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group"><label>First name *</label><input type="text" id="fname" placeholder="James" required></div>
+      <div class="form-group"><label>Last name *</label><input type="text" id="lname" placeholder="Okafor" required></div>
+    </div>
+    <div class="form-grid-2">
+      <div class="form-group"><label>Email address *</label><input type="email" id="email" placeholder="you@email.com" required></div>
+      <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" id="phone" placeholder="+234 800 000 0000" required></div>
+    </div>
+    <div class="form-grid-2">
+      <div class="form-group"><label>Country of residence *</label>
+        <select id="country">
+          <option value="">Select country...</option>
+          <option>Nigeria</option><option>United Kingdom</option><option>United States</option>
+          <option>Ghana</option><option>Kenya</option><option>South Africa</option>
+          <option>Canada</option><option>Australia</option><option>UAE</option>
+          <option>Singapore</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Date of birth *</label><input type="date" id="dob"></div>
+    </div>
+
+    <div class="form-actions">
+      <span style="font-size:12px;color:var(--gray-400)">Step 1 of 3</span>
+      <button class="btn-next" onclick="goStep(2)">Continue →</button>
+    </div>
+  </div>
+
+  <div class="panel" id="p2">
+    <div class="panel-title">Trading background</div>
+    <div class="panel-sub">Help us understand your experience so we can tailor your training.</div>
+
+    <div class="form-group">
+      <label>Trading experience</label>
+      <div class="radio-row" id="exp-group">
+        <div class="radio-pill" onclick="selPill(this,'exp-group')">Complete beginner</div>
+        <div class="radio-pill" onclick="selPill(this,'exp-group')">Under 1 year</div>
+        <div class="radio-pill" onclick="selPill(this,'exp-group')">1–3 years</div>
+        <div class="radio-pill" onclick="selPill(this,'exp-group')">3–5 years</div>
+        <div class="radio-pill" onclick="selPill(this,'exp-group')">5+ years</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Instruments traded before (select all that apply)</label>
+      <div class="radio-row" id="inst-group">
+        <div class="radio-pill" onclick="togglePill(this)">Forex</div>
+        <div class="radio-pill" onclick="togglePill(this)">Indices</div>
+        <div class="radio-pill" onclick="togglePill(this)">Metals</div>
+        <div class="radio-pill" onclick="togglePill(this)">Energies</div>
+        <div class="radio-pill" onclick="togglePill(this)">Crypto</div>
+        <div class="radio-pill" onclick="togglePill(this)">Stocks</div>
+        <div class="radio-pill" onclick="togglePill(this)">ETFs</div>
+        <div class="radio-pill" onclick="togglePill(this)">None yet</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Hours per week available for trading</label>
+      <div class="radio-row" id="hrs-group">
+        <div class="radio-pill" onclick="selPill(this,'hrs-group')">Under 10 hrs</div>
+        <div class="radio-pill" onclick="selPill(this,'hrs-group')">10–20 hrs</div>
+        <div class="radio-pill" onclick="selPill(this,'hrs-group')">20–40 hrs</div>
+        <div class="radio-pill" onclick="selPill(this,'hrs-group')">Full time</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Why do you want to join APEX-NG? (optional)</label>
+      <textarea placeholder="Tell us what motivates you and what you hope to achieve..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-back" onclick="goStep(1)">← Back</button>
+      <button class="btn-next" onclick="goStep(3)">Review & pay →</button>
+    </div>
+  </div>
+
+  <div class="panel" id="p3">
+    <div class="panel-title">Review & complete payment</div>
+    <div class="panel-sub">Your partner spot is secured once payment is received.</div>
+
+    <div class="pay-box">
+      <div class="pay-row"><span>Partner registration fee</span><span id="feeAmt">$1,500.00</span></div>
+      <div class="pay-row"><span style="color:var(--gray-400)">Training programme</span><span style="color:var(--green-mid)">Included</span></div>
+      <div class="pay-row"><span style="color:var(--gray-400)">Platform access</span><span style="color:var(--green-mid)">Included</span></div>
+      <div class="pay-row"><span style="color:var(--gray-400)">Mentorship</span><span style="color:var(--green-mid)">Included</span></div>
+      <div class="pay-total"><span>Total due today</span><span id="totalAmt">$1,500.00</span></div>
+    </div>
+
+    <div style="font-size:13px;font-weight:500;color:var(--gray-600);margin-bottom:12px">Choose payment method</div>
+    <div class="pay-methods">
+      <div class="pay-method sel" onclick="selMethod(this)"><div class="pay-radio"></div>Card (Visa / Mastercard / Amex)</div>
+      <div class="pay-method" onclick="selMethod(this)"><div class="pay-radio"></div>Bank transfer (SWIFT / SEPA)</div>
+      <div class="pay-method" onclick="selMethod(this)"><div class="pay-radio"></div>Crypto (USDT / BTC)</div>
+      <div class="pay-method" onclick="selMethod(this)"><div class="pay-radio"></div>PayPal</div>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="terms">
+      <label for="terms">I have read and agree to the <a href="terms.html" style="color:var(--blue-mid)">Partner Agreement</a>, <a href="terms.html" style="color:var(--blue-mid)">Risk Disclosure</a>, and <a href="terms.html" style="color:var(--blue-mid)">Terms of Service</a>.</label>
+    </div>
+
+    <button class="btn-next btn-full" style="font-size:15px;padding:14px" onclick="submitApp()">Submit application & pay →</button>
+    <p style="font-size:11px;color:var(--gray-400);text-align:center;margin-top:8px">Secured by Stripe · 256-bit SSL · All major cards accepted</p>
+
+    <div class="form-actions" style="border-top:none;padding-top:8px">
+      <button class="btn-back" onclick="goStep(2)">← Back</button>
+      <span style="font-size:12px;color:var(--gray-400)">Step 3 of 3</span>
+    </div>
+  </div>
+
+  <div class="panel" id="p4">
+    <div class="success-wrap">
+      <div class="success-icon">✓</div>
+      <h2 style="font-size:24px;font-weight:700;margin-bottom:8px">Application received!</h2>
+      <p style="font-size:15px;color:var(--gray-400);max-width:400px;margin:0 auto 24px;line-height:1.7">Thank you for applying to APEX-NG. Our team will review your application within 48 hours and email you with next steps and your payment link.</p>
+      <a href="index.html" class="btn btn-primary">Back to homepage →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-disclaimer">Registration fees are non-refundable once onboarding commences. APEX-NG trades its own proprietary capital only. Trading involves risk.</div>
+    <div class="footer-bottom"><span>© 2026 APEX-NG. All rights reserved.</span><span>team@apex-ng.com</span></div>
+  </div>
+</footer>
+
+<script>
+var selTierNum=2;
+var tierFees={1:5000,2:1500,3:1500};
+function selTier(n){
+  selTierNum=n;
+  [1,2,3].forEach(function(i){document.getElementById('t'+i+'opt').classList.toggle('sel',i===n)});
+  var f=tierFees[n];
+  document.getElementById('feeAmt').textContent='$'+f.toLocaleString()+'.00';
+  document.getElementById('totalAmt').textContent='$'+f.toLocaleString()+'.00';
+}
+function goStep(n){
+  [1,2,3,4].forEach(function(i){
+    document.getElementById('p'+i).classList.toggle('active',i===n);
+    var si=document.getElementById('si'+i);
+    var sn=document.getElementById('sn'+i);
+    if(!si)return;
+    si.classList.toggle('active',i===n);
+    si.classList.toggle('done',i<n);
+    sn.textContent=i<n?'✓':i;
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function selPill(el,group){
+  document.getElementById(group).querySelectorAll('.radio-pill').forEach(function(p){p.classList.remove('sel')});
+  el.classList.add('sel');
+}
+function togglePill(el){el.classList.toggle('sel');}
+function selMethod(el){
+  document.querySelectorAll('.pay-method').forEach(function(m){m.classList.remove('sel')});
+  el.classList.add('sel');
+}
+function submitApp(){
+  var agreed=document.getElementById('terms').checked;
+  if(!agreed){alert('Please agree to the terms before submitting.');return;}
+  goStep(4);
+}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+var params=new URLSearchParams(window.location.search);
+var t=parseInt(params.get('tier'));
+if(t&&[1,2,3].includes(t))selTier(t);
+</script>
+</body>
+</html>

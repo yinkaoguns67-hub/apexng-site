@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="APEX-NG FAQ — Answers to common questions about partner tiers, profit sharing, training, and payments.">
+<title>FAQ | APEX-NG</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.faq-wrap { max-width: 780px; margin: 0 auto; }
+.cat-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.cat-btn { padding: 8px 18px; border-radius: 20px; border: 1px solid var(--gray-200); font-size: 13px; cursor: pointer; background: white; color: var(--gray-600); transition: all 0.15s; }
+.cat-btn.active { background: var(--blue-mid); color: white; border-color: var(--blue-mid); }
+.faq-group { margin-bottom: 36px; }
+.faq-group-title { font-size: 15px; font-weight: 700; color: var(--blue-mid); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--blue-light); }
+.faq-item { border: 1px solid var(--gray-200); border-radius: var(--radius-md); margin-bottom: 8px; background: white; overflow: hidden; }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--gray-800); gap: 12px; line-height: 1.4; transition: background 0.15s; }
+.faq-q:hover { background: var(--gray-100); }
+.faq-icon { width: 22px; height: 22px; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; font-weight: 300; color: var(--gray-400); transition: transform 0.2s; }
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue-light); color: var(--blue-mid); }
+.faq-a { display: none; padding: 0 18px 16px; font-size: 14px; color: var(--gray-600); line-height: 1.75; }
+.faq-item.open .faq-a { display: block; }
+.faq-a ul { padding-left: 20px; margin-top: 8px; }
+.faq-a ul li { margin-bottom: 5px; }
+.contact-box { background: var(--blue-dark); border-radius: var(--radius-md); padding: 28px; text-align: center; margin-top: 48px; }
+.contact-box h3 { font-size: 20px; font-weight: 700; color: white; margin-bottom: 8px; }
+.contact-box p { font-size: 14px; color: #85B7EB; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">APEX<span>-NG</span></a>
+    <ul class="nav-links">
+      <li><a href="pricing.html">Partner tiers</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="signals.html">Signals</a></li>
+      <li><a href="faq.html" class="active">FAQ</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="apply.html" class="nav-cta">Apply now</a>
+    <button class="nav-mobile-btn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="pricing.html">Partner tiers</a><a href="services.html">Services</a>
+  <a href="signals.html">Signals</a><a href="faq.html">FAQ</a>
+  <a href="about.html">About</a><a href="apply.html" style="color:var(--blue-mid);font-weight:600">Apply now →</a>
+</div>
+
+<section class="hero" style="padding:56px 24px">
+  <div class="container text-center">
+    <div class="hero-badge">Frequently asked questions</div>
+    <h1>Got <em>questions?</em></h1>
+    <p>Everything you need to know before applying. Can't find your answer? Email us at team@apex-ng.com</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="faq-wrap">
+      <div class="cat-nav">
+        <button class="cat-btn active" onclick="filterCat('all',this)">All questions</button>
+        <button class="cat-btn" onclick="filterCat('getting-started',this)">Getting started</button>
+        <button class="cat-btn" onclick="filterCat('trading',this)">Trading</button>
+        <button class="cat-btn" onclick="filterCat('earnings',this)">Earnings</button>
+        <button class="cat-btn" onclick="filterCat('compliance',this)">Legal & compliance</button>
+      </div>
+
+      <div class="faq-group" data-cat="getting-started">
+        <div class="faq-group-title">Getting started</div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">What is the registration fee for?<div class="faq-icon">+</div></div><div class="faq-a">The one-time registration fee covers your complete onboarding package: full structured training programme, platform and market data access, mentorship during training, and your partner agreement. For Tier 1, it also covers the firm funding your $2,000 trading account. There are no monthly fees.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Do I need prior trading experience?<div class="faq-icon">+</div></div><div class="faq-a">No. Complete beginners are welcome across all three tiers. Our training programme is designed to take you from zero to live trading. Motivated learners with some prior market knowledge tend to progress faster, but no prior experience is required.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">How long does training take?<div class="faq-icon">+</div></div><div class="faq-a">Most partners complete training within 4 to 6 weeks depending on availability. Full-time learners often complete it in 2 to 3 weeks. You go live as soon as you complete all training modules — there is no exam.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Which countries can apply?<div class="faq-icon">+</div></div><div class="faq-a">We accept applications from most countries worldwide. Due to regulatory considerations, there are some jurisdictions where we cannot onboard partners. Our team will confirm your eligibility when reviewing your application. If in doubt, apply and we will advise.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">What is the difference between Tier 1, 2, and 3?<div class="faq-icon">+</div></div><div class="faq-a">Tier 1 ($5,000 fee): APEX-NG funds your $2,000 trading account. You trade firm capital and keep 60% of profits. Best for partners who want to trade firm money.<br><br>Tier 2 ($1,500 fee): You fund your own account (minimum $1,000). You keep 70% of profits. Best for partners who have capital and want the highest profit share.<br><br>Tier 3 ($1,500 fee): No personal capital needed. You train and trade using our proprietary tool up to $25,000. Designed as a stepping stone into Tier 1 or Tier 2.</div></div>
+      </div>
+
+      <div class="faq-group" data-cat="trading">
+        <div class="faq-group-title">Trading</div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Whose capital am I trading?<div class="faq-icon">+</div></div><div class="faq-a">Under Tier 1, you trade APEX-NG's capital. Under Tier 2, you trade your own deposited capital. Under Tier 3, you trade using our proprietary tool. APEX-NG does not manage or trade third-party client funds.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">What instruments can I trade?<div class="faq-icon">+</div></div><div class="faq-a">All partners have access to all 9 asset classes from day one: Forex (30+ pairs), Indices (global), Gold and Metals, Crude Oil and Energies, Commodities, Bonds, Stocks, ETFs, and Cryptocurrencies.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Are there rules on how I trade?<div class="faq-icon">+</div></div><div class="faq-a">Yes. All partners must follow the firm's risk management framework including: maximum daily drawdown of 3%, maximum total drawdown of 10%, position sizing limits, and rules on certain trading strategies. Full details are provided in your partner agreement. Violations may result in account suspension.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">What trading platform will I use?<div class="faq-icon">+</div></div><div class="faq-a">Platform access is provided as part of your onboarding package. Login credentials and platform details are issued after training completion. The platform is web-based and accessible from any modern computer or tablet — no specialist hardware required.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Can I trade part time?<div class="faq-icon">+</div></div><div class="faq-a">Yes. There are no minimum trading hours required. You set your own schedule. Many partners trade part time around other commitments. The only requirement is that you manage your positions and risk in accordance with the firm's guidelines.</div></div>
+      </div>
+
+      <div class="faq-group" data-cat="earnings">
+        <div class="faq-group-title">Earnings & payouts</div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">How does profit sharing work?<div class="faq-icon">+</div></div><div class="faq-a">Tier 1 partners receive 60% of net monthly profits on their $2,000 funded account. Tier 2 partners receive 70% of net monthly profits on their own account. Tier 3 profit terms are agreed individually at graduation. The split applies to net profits — losses in any month are not charged to the partner beyond their deposited capital.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">How often are profits paid?<div class="faq-icon">+</div></div><div class="faq-a">Profit distributions are processed on the last business day of each calendar month. You receive a detailed monthly statement with your P&L breakdown alongside each payout. A minimum balance of $100 is required before a payout is processed — smaller amounts roll over.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">What happens if I have a losing month?<div class="faq-icon">+</div></div><div class="faq-a">In any month where your account records a net loss, no profit share is payable. Losses do not carry forward to offset future profit share — each month is assessed independently. Tier 2 partners bear the loss on their own deposited capital. Tier 1 partners are not personally liable for trading losses beyond the registration fee.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">How are payouts sent?<div class="faq-icon">+</div></div><div class="faq-a">Payouts are made by bank transfer (SWIFT/SEPA), cryptocurrency (USDT preferred), or PayPal. You provide your preferred payment details in the partner portal. You are responsible for any fees charged by your receiving institution.</div></div>
+      </div>
+
+      <div class="faq-group" data-cat="compliance">
+        <div class="faq-group-title">Legal & compliance</div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Am I an employee or contractor?<div class="faq-icon">+</div></div><div class="faq-a">Partners are engaged under a remote partner trading agreement. The specific legal classification varies by your country of residence. We recommend you obtain independent legal or tax advice in your jurisdiction regarding your obligations as a remote partner trader before joining.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Is APEX-NG regulated?<div class="faq-icon">+</div></div><div class="faq-a">As a proprietary trading firm trading solely its own capital, APEX-NG is not required to hold a financial services licence in many jurisdictions. We operate under strict internal compliance standards. We strongly recommend applicants satisfy themselves of the legal position in their own country before applying.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Can I get a refund of my registration fee?<div class="faq-icon">+</div></div><div class="faq-a">The registration fee is non-refundable once onboarding has commenced. If you withdraw before commencing training, a partial refund may be considered at the firm's discretion. No refunds are issued after training has begun.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="tog(this)">Where is APEX-NG based?<div class="faq-icon">+</div></div><div class="faq-a">APEX-NG is a proprietary trading firm. For specific jurisdictional and legal queries, please contact us at team@apex-ng.com and our team will provide the relevant information.</div></div>
+      </div>
+
+      <div class="contact-box">
+        <h3>Still have questions?</h3>
+        <p>Our team responds to all enquiries within 24 hours. Email us before you apply — no commitment required.</p>
+        <a href="contact.html" class="btn-white" style="display:inline-block;padding:12px 28px;background:white;color:var(--blue-mid);border-radius:var(--radius-sm);font-size:14px;font-weight:600;text-decoration:none">Contact us →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div><div class="footer-logo">APEX<span>-NG</span></div><div class="footer-tagline">Proprietary trading firm. Trade global markets from home.</div></div>
+      <div class="footer-col"><h4>Partnership</h4><a href="pricing.html">Partner tiers</a><a href="apply.html">Apply now</a><a href="faq.html">FAQ</a></div>
+      <div class="footer-col"><h4>Services</h4><a href="services.html">Prop firm ownership</a><a href="signals.html">Signal services</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a></div>
+    </div>
+    <div class="footer-disclaimer">Risk disclosure: Trading financial instruments involves significant risk. Past performance is not indicative of future results. APEX-NG trades its own proprietary capital only.</div>
+    <div class="footer-bottom"><span>© 2026 APEX-NG. All rights reserved.</span><span>team@apex-ng.com</span></div>
+  </div>
+</footer>
+
+<script>
+function tog(el){el.closest('.faq-item').classList.toggle('open');}
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.querySelectorAll('.faq-group').forEach(function(g){
+    g.style.display=(cat==='all'||g.dataset.cat===cat)?'block':'none';
+  });
+}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+</script>
+</body>
+</html>

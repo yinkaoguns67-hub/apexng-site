@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="APEX-NG Signal Services — Live trading signals across Forex, Indices, Metals, Crypto and more. From $49/month.">
+<title>Signal Services | APEX-NG</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 18px; margin-bottom: 32px; }
+.plan { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-md); overflow: hidden; }
+.plan.featured { border: 2.5px solid var(--teal-mid); }
+.plan-head { padding: 20px; }
+.plan-head.b { background: var(--teal-light); }
+.plan-head.p { background: var(--teal-dark); }
+.plan-head.v { background: var(--amber-light); }
+.plan-body { padding: 20px; }
+.plan-price { font-size: 32px; font-weight: 700; color: var(--teal-mid); }
+.plan-price span { font-size: 14px; color: var(--gray-400); font-weight: 400; }
+.plan-billed { font-size: 12px; color: var(--gray-400); margin-bottom: 16px; }
+.plan-features { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.pf { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--gray-800); line-height: 1.4; }
+.pf-chk { width: 16px; height: 16px; border-radius: 50%; background: var(--teal-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.pf-chk::after { content:''; display:block; width:4px; height:7px; border-right:1.5px solid var(--teal-mid); border-bottom:1.5px solid var(--teal-mid); transform:rotate(45deg) translate(-1px,-1px); }
+.pf-x { width: 16px; height: 16px; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-size: 10px; color: var(--gray-400); }
+.billing-toggle { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 28px; }
+.toggle-wrap { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray-600); }
+.toggle { width: 46px; height: 26px; background: var(--gray-200); border-radius: 13px; cursor: pointer; position: relative; transition: background 0.2s; }
+.toggle.on { background: var(--teal-mid); }
+.toggle-thumb { width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: left 0.2s; }
+.toggle.on .toggle-thumb { left: 23px; }
+.signal-feed { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+.signal-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.signal-pair { font-size: 15px; font-weight: 700; min-width: 80px; }
+.sig-dir { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
+.sig-dir.buy { background: var(--green-light); color: var(--green-text); }
+.sig-dir.sell { background: var(--red-light); color: var(--red-text); }
+.sig-meta { display: flex; gap: 16px; flex: 1; flex-wrap: wrap; }
+.sig-item { font-size: 12px; color: var(--gray-400); }
+.sig-item strong { color: var(--gray-800); font-weight: 600; }
+.sig-result { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
+.sig-result.win { background: var(--green-light); color: var(--green-text); }
+.sig-result.open { background: var(--blue-light); color: var(--blue-text); }
+.sig-result.loss { background: var(--red-light); color: var(--red-text); }
+.cov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 10px; margin-bottom: 32px; }
+.cov-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 14px; }
+.cov-name { font-size: 13px; font-weight: 600; color: var(--gray-800); margin-bottom: 3px; }
+.cov-detail { font-size: 11px; color: var(--gray-400); }
+.cov-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-mid); display: inline-block; margin-right: 5px; }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; margin-bottom: 32px; }
+.how-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 18px; }
+.how-num { font-size: 28px; font-weight: 800; color: var(--teal-light); margin-bottom: 8px; -webkit-text-stroke: 1px var(--teal-mid); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">APEX<span>-NG</span></a>
+    <ul class="nav-links">
+      <li><a href="pricing.html">Partner tiers</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="signals.html" class="active">Signals</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="apply.html" class="nav-cta">Apply now</a>
+    <button class="nav-mobile-btn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="pricing.html">Partner tiers</a><a href="services.html">Services</a>
+  <a href="signals.html">Signals</a><a href="faq.html">FAQ</a>
+  <a href="about.html">About</a><a href="apply.html" style="color:var(--blue-mid);font-weight:600">Apply now →</a>
+</div>
+
+<section class="hero" style="padding:56px 24px">
+  <div class="container text-center">
+    <div class="hero-badge" style="border-color:rgba(159,225,203,0.4);color:#9FE1CB">Live trading signals · All markets</div>
+    <h1>Professional signals.<br><em style="color:#5DCAA5">Trade with an edge.</em></h1>
+    <p>Real-time, analyst-generated signals across Forex, Indices, Metals, Crypto and more. Entry, SL, TP, and rationale — delivered daily.</p>
+    <div class="stat-strip" style="max-width:600px;margin:40px auto 0">
+      <div class="stat-box"><div class="stat-val">9</div><div class="stat-lbl">Asset classes</div></div>
+      <div class="stat-box"><div class="stat-val">Daily</div><div class="stat-lbl">Signal delivery</div></div>
+      <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">Delivery channels</div></div>
+      <div class="stat-box"><div class="stat-val">7-day</div><div class="stat-lbl">Free Pro trial</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="section-label">Subscription plans</div>
+    <div class="section-title">Choose your coverage</div>
+    <br>
+    <div class="billing-toggle">
+      <span class="toggle-wrap">Monthly</span>
+      <div class="toggle" id="billingToggle" onclick="toggleBilling()"><div class="toggle-thumb"></div></div>
+      <span class="toggle-wrap">Annual <span class="badge badge-green" style="margin-left:6px">Save 20%</span></span>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-head b"><span class="badge badge-teal">Basic</span><div style="font-size:17px;font-weight:700;color:var(--teal-dark);margin-top:6px">Starter signals</div></div>
+        <div class="plan-body">
+          <div class="plan-price" id="p-basic">$49 <span>/month</span></div>
+          <div class="plan-billed" id="b-basic">Billed monthly · cancel anytime</div>
+          <div class="plan-features">
+            <div class="pf"><div class="pf-chk"></div>5 signals per week</div>
+            <div class="pf"><div class="pf-chk"></div>Forex & Metals only</div>
+            <div class="pf"><div class="pf-chk"></div>Entry, SL & TP levels</div>
+            <div class="pf"><div class="pf-chk"></div>Telegram delivery</div>
+            <div class="pf"><div class="pf-x">✕</div><span style="color:var(--gray-400)">Trade rationale</span></div>
+            <div class="pf"><div class="pf-x">✕</div><span style="color:var(--gray-400)">Weekly market briefing</span></div>
+            <div class="pf"><div class="pf-x">✕</div><span style="color:var(--gray-400)">Analyst chat</span></div>
+          </div>
+          <a href="contact.html?plan=basic" class="btn btn-outline-teal btn-full">Subscribe to Basic →</a>
+        </div>
+      </div>
+      <div class="plan featured">
+        <div class="plan-head p"><span class="badge" style="background:rgba(255,255,255,0.2);color:white">Pro — Most popular</span><div style="font-size:17px;font-weight:700;color:white;margin-top:6px">Pro signals</div></div>
+        <div class="plan-body">
+          <div class="plan-price" id="p-pro">$99 <span>/month</span></div>
+          <div class="plan-billed" id="b-pro">7-day free trial · then billed monthly</div>
+          <div class="plan-features">
+            <div class="pf"><div class="pf-chk"></div>Unlimited signals</div>
+            <div class="pf"><div class="pf-chk"></div>All 9 asset classes</div>
+            <div class="pf"><div class="pf-chk"></div>Entry, SL & TP levels</div>
+            <div class="pf"><div class="pf-chk"></div>Telegram + Email + App</div>
+            <div class="pf"><div class="pf-chk"></div>Trade rationale included</div>
+            <div class="pf"><div class="pf-chk"></div>Weekly market briefing</div>
+            <div class="pf"><div class="pf-x">✕</div><span style="color:var(--gray-400)">Direct analyst chat</span></div>
+          </div>
+          <a href="contact.html?plan=pro" class="btn btn-teal btn-full">Start 7-day free trial →</a>
+        </div>
+      </div>
+      <div class="plan">
+        <div class="plan-head v"><span class="badge badge-amber">VIP</span><div style="font-size:17px;font-weight:700;color:var(--amber-text);margin-top:6px">VIP signals</div></div>
+        <div class="plan-body">
+          <div class="plan-price" id="p-vip" style="color:var(--amber-mid)">$199 <span>/month</span></div>
+          <div class="plan-billed" id="b-vip">Billed monthly · cancel anytime</div>
+          <div class="plan-features">
+            <div class="pf"><div class="pf-chk"></div>Everything in Pro</div>
+            <div class="pf"><div class="pf-chk"></div>Early access (+30 min)</div>
+            <div class="pf"><div class="pf-chk"></div>Direct analyst chat (WhatsApp)</div>
+            <div class="pf"><div class="pf-chk"></div>Monthly portfolio review call</div>
+            <div class="pf"><div class="pf-chk"></div>VIP Telegram group</div>
+            <div class="pf"><div class="pf-chk"></div>Custom instrument requests</div>
+          </div>
+          <a href="contact.html?plan=vip" class="btn btn-full" style="background:var(--amber-mid);color:white">Subscribe to VIP →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fafafa">
+  <div class="container">
+    <div class="section-label">Sample signals</div>
+    <div class="section-title">Recent signal feed</div>
+    <p class="section-sub" style="margin-bottom:24px">Pro and VIP subscribers receive signals like these — with entry, SL, TP, and full rationale.</p>
+    <div class="signal-feed">
+      <div class="signal-card"><div class="signal-pair">EUR/USD</div><div class="sig-dir buy">BUY</div><div class="sig-meta"><div class="sig-item"><strong>Entry</strong> 1.0845</div><div class="sig-item"><strong>SL</strong> 1.0810</div><div class="sig-item"><strong>TP1</strong> 1.0890 &nbsp;<strong>TP2</strong> 1.0930</div><div class="sig-item">Bullish H4 structure · DXY weakness</div></div><div class="sig-result win">+85 pips</div></div>
+      <div class="signal-card"><div class="signal-pair">Gold XAU</div><div class="sig-dir buy">BUY</div><div class="sig-meta"><div class="sig-item"><strong>Entry</strong> 2,318</div><div class="sig-item"><strong>SL</strong> 2,298</div><div class="sig-item"><strong>TP1</strong> 2,345 &nbsp;<strong>TP2</strong> 2,360</div><div class="sig-item">Safe-haven demand · Fed uncertainty</div></div><div class="sig-result open">Live</div></div>
+      <div class="signal-card"><div class="signal-pair">NAS100</div><div class="sig-dir sell">SELL</div><div class="sig-meta"><div class="sig-item"><strong>Entry</strong> 18,540</div><div class="sig-item"><strong>SL</strong> 18,620</div><div class="sig-item"><strong>TP1</strong> 18,420 &nbsp;<strong>TP2</strong> 18,300</div><div class="sig-item">Resistance rejection · overbought RSI</div></div><div class="sig-result win">+240 pts</div></div>
+      <div class="signal-card"><div class="signal-pair">BTC/USD</div><div class="sig-dir buy">BUY</div><div class="sig-meta"><div class="sig-item"><strong>Entry</strong> 62,400</div><div class="sig-item"><strong>SL</strong> 60,800</div><div class="sig-item"><strong>TP1</strong> 64,500 &nbsp;<strong>TP2</strong> 66,000</div><div class="sig-item">Support retest · accumulation zone</div></div><div class="sig-result win">+$2,100</div></div>
+    </div>
+    <p class="disclaimer">Past signal results shown above are for illustration. Not all signals will be profitable. Trading involves risk of loss.</p>
+  </div>
+</section>
+
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="section-label">Coverage</div>
+    <div class="section-title">What we cover</div><br>
+    <div class="cov-grid">
+      <div class="cov-card"><div class="cov-name"><span class="cov-dot"></span>Forex</div><div class="cov-detail">30+ currency pairs</div></div>
+      <div class="cov-card"><div class="cov-name"><span class="cov-dot"></span>Indices</div><div class="cov-detail">US, EU & Asian indices</div></div>
+      <div class="cov-card"><div class="cov-name"><span class="cov-dot"></span>Metals</div><div class="cov-detail">Gold, Silver, Platinum</div></div>
+      <div class="cov-card"><div class="cov-name"><span class="cov-dot"></span>Energies</div><div class="cov-detail">WTI, Brent, Natural Gas</div></div>
+      <div class="cov-card"><div class="cov-name"><span class="cov-dot"></span>Crypto</div><div class="cov-detail">BTC, ETH & major alts</div></div>
+      <div class="cov-card"><div class="cov-name"><span class="cov-dot"></span>Stocks</div><div class="cov-detail">US & global equities</div></div>
+      <div class="cov-card"><div class="cov-name"><span class="cov-dot"></span>Commodities</div><div class="cov-detail">Soft & agricultural</div></div>
+      <div class="cov-card"><div class="cov-name"><span class="cov-dot"></span>ETFs</div><div class="cov-detail">Sector & thematic</div></div>
+    </div>
+    <div class="section-label" style="margin-top:32px">How it works</div>
+    <div class="section-title">Four steps to your first signal</div><br>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">01</div><h3 style="font-size:14px;font-weight:600;margin-bottom:6px">Subscribe & get access</h3><p style="font-size:13px;color:var(--gray-400);line-height:1.6">Choose your plan. You receive your Telegram invite and portal login within minutes of payment.</p></div>
+      <div class="how-card"><div class="how-num">02</div><h3 style="font-size:14px;font-weight:600;margin-bottom:6px">Receive signals in real time</h3><p style="font-size:13px;color:var(--gray-400);line-height:1.6">Signals arrive with entry, SL, TP, and rationale. Typically 2 to 5 signals per day across all classes.</p></div>
+      <div class="how-card"><div class="how-num">03</div><h3 style="font-size:14px;font-weight:600;margin-bottom:6px">Execute at your discretion</h3><p style="font-size:13px;color:var(--gray-400);line-height:1.6">You decide whether and how to act. Always apply your own position sizing and risk management.</p></div>
+      <div class="how-card"><div class="how-num">04</div><h3 style="font-size:14px;font-weight:600;margin-bottom:6px">Track results</h3><p style="font-size:13px;color:var(--gray-400);line-height:1.6">All signals are logged in the portal with entry, exit, and outcome. Review performance anytime.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container text-center">
+    <h2>Start receiving signals today</h2>
+    <p>Try Pro free for 7 days — full access to all 9 asset classes. No charge until day 8.</p>
+    <div class="hero-btns">
+      <a href="contact.html?plan=pro" class="btn-white">Start free trial →</a>
+      <a href="faq.html" class="btn-ghost">Read FAQ</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div><div class="footer-logo">APEX<span>-NG</span></div><div class="footer-tagline">Proprietary trading firm. Professional signals for active traders.</div></div>
+      <div class="footer-col"><h4>Partnership</h4><a href="pricing.html">Partner tiers</a><a href="apply.html">Apply now</a><a href="faq.html">FAQ</a></div>
+      <div class="footer-col"><h4>Services</h4><a href="services.html">Prop firm ownership</a><a href="signals.html">Signal services</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a></div>
+    </div>
+    <div class="footer-disclaimer">Signal disclaimer: Signals are for informational purposes only and do not constitute financial advice. Trading involves significant risk. Past signal results are not indicative of future performance. APEX-NG is not responsible for losses incurred from acting on signals.</div>
+    <div class="footer-bottom"><span>© 2026 APEX-NG. All rights reserved.</span><span>team@apex-ng.com</span></div>
+  </div>
+</footer>
+
+<script>
+var annual=false;
+var mp={basic:[49,39],pro:[99,79],vip:[199,159]};
+function toggleBilling(){
+  annual=!annual;
+  var t=document.getElementById('billingToggle');
+  t.classList.toggle('on',annual);
+  document.getElementById('p-basic').innerHTML='$'+mp.basic[annual?1:0]+' <span>/month</span>';
+  document.getElementById('p-pro').innerHTML='$'+mp.pro[annual?1:0]+' <span>/month</span>';
+  document.getElementById('p-vip').innerHTML='$'+mp.vip[annual?1:0]+' <span>/month</span>';
+  document.getElementById('b-basic').textContent=annual?'Billed annually ($'+(mp.basic[1]*12)+'/yr)':'Billed monthly · cancel anytime';
+  document.getElementById('b-pro').textContent=annual?'7-day trial · billed annually ($'+(mp.pro[1]*12)+'/yr)':'7-day free trial · then billed monthly';
+  document.getElementById('b-vip').textContent=annual?'Billed annually ($'+(mp.vip[1]*12)+'/yr)':'Billed monthly · cancel anytime';
+}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+</script>
+</body>
+</html>

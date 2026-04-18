@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="APEX-NG Proprietary Trading Firm — Join as a partner trader or investor. Trade global markets from home. Three flexible partnership paths.">
+<title>APEX-NG | Proprietary Trading Firm</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.instruments { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.inst { font-size: 13px; padding: 6px 14px; border: 1px solid var(--gray-200); border-radius: 20px; color: var(--gray-600); background: white; }
+.tier-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 18px; }
+.tier-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+.tier-card.featured { border: 2.5px solid var(--blue-mid); }
+.tier-head { padding: 20px; }
+.tier-head.t1 { background: var(--amber-light); }
+.tier-head.t2 { background: var(--blue-dark); }
+.tier-head.t3 { background: var(--teal-light); }
+.tier-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.tier-price { font-size: 30px; font-weight: 700; color: var(--blue-mid); margin: 10px 0 4px; }
+.tier-tagline { font-size: 13px; color: var(--gray-400); margin-bottom: 16px; line-height: 1.5; }
+.tier-divider { height: 1px; background: var(--gray-200); margin-bottom: 16px; }
+.tier-btn { margin-top: auto; padding-top: 16px; }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; }
+.why-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 20px; }
+.why-icon { width: 40px; height: 40px; background: var(--blue-light); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 20px; }
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
+.svc-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 22px; }
+.svc-name { font-size: 16px; font-weight: 600; color: var(--gray-800); margin-bottom: 6px; }
+.svc-desc { font-size: 13px; color: var(--gray-400); line-height: 1.6; margin-bottom: 14px; }
+.svc-link { font-size: 13px; color: var(--blue-mid); text-decoration: none; font-weight: 500; }
+.pathway { background: var(--blue-light); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; margin-top: 24px; border-left: 4px solid var(--blue-mid); }
+.pathway p { font-size: 13px; color: var(--blue-text); line-height: 1.6; }
+.testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 16px; }
+.t-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 20px; }
+.t-stars { color: #BA7517; font-size: 14px; margin-bottom: 10px; }
+.t-text { font-size: 13px; color: var(--gray-600); line-height: 1.65; margin-bottom: 12px; font-style: italic; }
+.t-name { font-size: 13px; font-weight: 600; color: var(--gray-800); }
+.t-country { font-size: 12px; color: var(--gray-400); }
+.cta-section { background: var(--blue-dark); padding: 64px 24px; text-align: center; }
+.cta-section h2 { font-size: 30px; font-weight: 700; color: white; margin-bottom: 10px; }
+.cta-section p { font-size: 15px; color: #85B7EB; max-width: 480px; margin: 0 auto 28px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">APEX<span>-NG</span></a>
+    <ul class="nav-links">
+      <li><a href="pricing.html">Partner tiers</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="signals.html">Signals</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="apply.html" class="nav-cta">Apply now</a>
+    <button class="nav-mobile-btn" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="pricing.html">Partner tiers</a>
+  <a href="services.html">Services</a>
+  <a href="signals.html">Signals</a>
+  <a href="faq.html">FAQ</a>
+  <a href="about.html">About</a>
+  <a href="apply.html" style="color:var(--blue-mid);font-weight:600">Apply now →</a>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Proprietary Trading Firm · Remote · Personal Capital Only</div>
+    <h1>Trade smarter.<br><em>Earn what you deserve.</em></h1>
+    <p>APEX-NG offers three flexible partnership paths — whether you want us to fund you, trade your own capital, or learn with our tools. All from home. No exam.</p>
+    <div class="hero-btns">
+      <a href="pricing.html" class="btn-white">Explore partner tiers →</a>
+      <a href="services.html" class="btn-ghost">Our services</a>
+    </div>
+    <div class="stat-strip" style="max-width:700px;margin:48px auto 0">
+      <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">Partner paths</div></div>
+      <div class="stat-box"><div class="stat-val">9+</div><div class="stat-lbl">Asset classes</div></div>
+      <div class="stat-box"><div class="stat-val">70%</div><div class="stat-lbl">Max profit share</div></div>
+      <div class="stat-box"><div class="stat-val">No exam</div><div class="stat-lbl">After training</div></div>
+      <div class="stat-box"><div class="stat-val">100%</div><div class="stat-lbl">Remote</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="section-label">Partnership tiers</div>
+    <div class="section-title">Choose your path</div>
+    <p class="section-sub">All tiers include full training, platform access, and mentorship. One-time registration fee. No exams. No monthly fees.</p>
+    <br>
+    <div class="tier-cards">
+      <div class="tier-card">
+        <div class="tier-head t1">
+          <span class="badge badge-amber">Tier 1 — Starter partner</span>
+        </div>
+        <div class="tier-body">
+          <div class="tier-price">$5,000</div>
+          <div class="tier-tagline">Registration fee · We fund your $2,000 trading account</div>
+          <div class="tier-divider"></div>
+          <ul class="checklist mb-3">
+            <li><div class="chk"></div>$2,000 account funded by APEX-NG</li>
+            <li><div class="chk"></div>Full structured training (no exam)</li>
+            <li><div class="chk"></div>60% profit split to you</li>
+            <li><div class="chk"></div>All 9 asset classes</li>
+            <li><div class="chk"></div>Work from home, set your hours</li>
+          </ul>
+          <div class="tier-btn">
+            <a href="apply.html?tier=1" class="btn btn-outline-blue btn-full">Apply for Tier 1 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-head t2">
+          <span class="badge badge-dark">Tier 2 — Most popular</span>
+        </div>
+        <div class="tier-body">
+          <div class="tier-price">$1,500</div>
+          <div class="tier-tagline">Registration fee · You fund your account (min $1,000)</div>
+          <div class="tier-divider"></div>
+          <ul class="checklist mb-3">
+            <li><div class="chk"></div>You fund your account (min $1,000)</li>
+            <li><div class="chk"></div>Full structured training (no exam)</li>
+            <li><div class="chk"></div>70% profit split to you</li>
+            <li><div class="chk"></div>All 9 asset classes</li>
+            <li><div class="chk"></div>Monthly profit payout</li>
+            <li><div class="chk"></div>Scale your account as you grow</li>
+          </ul>
+          <div class="tier-btn">
+            <a href="apply.html?tier=2" class="btn btn-primary btn-full">Apply for Tier 2 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-head t3">
+          <span class="badge badge-teal">Tier 3 — Training track</span>
+        </div>
+        <div class="tier-body">
+          <div class="tier-price">$1,500</div>
+          <div class="tier-tagline">Registration fee · No personal capital required</div>
+          <div class="tier-divider"></div>
+          <ul class="checklist mb-3">
+            <li><div class="chk teal"></div>No trading capital required</li>
+            <li><div class="chk teal"></div>Full structured training (no exam)</li>
+            <li><div class="chk teal"></div>Trade with APEX-NG tool (up to $25k)</li>
+            <li><div class="chk teal"></div>All 9 asset classes</li>
+            <li><div class="chk teal"></div>Pathway to Tier 1 or Tier 2</li>
+          </ul>
+          <div class="tier-btn">
+            <a href="apply.html?tier=3" class="btn btn-outline-teal btn-full">Apply for Tier 3 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pathway">
+      <div style="font-size:22px">→</div>
+      <p>Tier 3 graduates move directly into Tier 1 or Tier 2 after completing the training track — building confidence before committing capital.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fafafa">
+  <div class="container">
+    <div class="section-label">What you can trade</div>
+    <div class="section-title">9 asset classes, one platform</div>
+    <p class="section-sub">All partners trade across every major global market from day one, on a single platform.</p>
+    <div class="instruments">
+      <div class="inst">Forex</div><div class="inst">Indices</div><div class="inst">Gold & Metals</div>
+      <div class="inst">Crude Oil & Energies</div><div class="inst">Commodities</div>
+      <div class="inst">Bonds</div><div class="inst">Stocks</div><div class="inst">ETFs</div><div class="inst">Crypto</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="section-label">Why APEX-NG</div>
+    <div class="section-title">Built for serious traders</div>
+    <br>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">🏠</div><h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Fully remote</h3><p style="font-size:13px;color:var(--gray-400);line-height:1.6">Trade from anywhere in the world. No commute, no office requirement, no fixed hours.</p></div>
+      <div class="why-card"><div class="why-icon">💼</div><h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Firm capital</h3><p style="font-size:13px;color:var(--gray-400);line-height:1.6">Tier 1 and Tier 3 partners trade firm capital. Your personal risk is limited to the registration fee.</p></div>
+      <div class="why-card"><div class="why-icon">🎓</div><h3 style="font-size:15px;font-weight:600;margin-bottom:6px">No exam</h3><p style="font-size:13px;color:var(--gray-400);line-height:1.6">Complete our structured training and go live. No formal exam — just real preparation for real markets.</p></div>
+      <div class="why-card"><div class="why-icon">📑</div><h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Formal agreement</h3><p style="font-size:13px;color:var(--gray-400);line-height:1.6">Transparent partner contract. Know exactly what you earn, when you get paid, and what the rules are.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fafafa">
+  <div class="container">
+    <div class="section-label">Additional services</div>
+    <div class="section-title">Beyond partnership</div>
+    <p class="section-sub">APEX-NG offers a range of services for investors, institutions, and active traders.</p>
+    <br>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-name">Own a prop firm</div>
+        <div class="svc-desc">You provide capital. APEX-NG builds, staffs, and operates your proprietary trading company. You earn a percentage of all profits generated monthly.</div>
+        <a href="services.html#propfirm" class="svc-link">Learn more →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-name">Signal services</div>
+        <div class="svc-desc">Live trading signals across Forex, Indices, Metals, Crypto and more. Entry, SL, TP, and rationale — delivered to Telegram, email, and app. From $49/month.</div>
+        <a href="signals.html" class="svc-link">View plans →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-name">Coming soon</div>
+        <div class="svc-desc">Additional services in development. Copy trading, institutional capital deployment, and educational courses. Join the mailing list to be notified first.</div>
+        <a href="contact.html" class="svc-link">Notify me →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="section-label">Partner stories</div>
+    <div class="section-title">What our partners say</div>
+    <br>
+    <div class="testimonials">
+      <div class="t-card"><div class="t-stars">★★★★★</div><div class="t-text">"I was a complete beginner. The training programme was thorough and within 6 weeks I was live. First month profit share was over $1,800."</div><div class="t-name">Emmanuel K.</div><div class="t-country">Ghana · Partner since Jan 2026</div></div>
+      <div class="t-card"><div class="t-stars">★★★★★</div><div class="t-text">"Best decision I made. Trading Forex and Gold full time from home. No office politics — just performance-based income every month."</div><div class="t-name">Priya M.</div><div class="t-country">Singapore · Partner since Nov 2025</div></div>
+      <div class="t-card"><div class="t-stars">★★★★☆</div><div class="t-text">"The risk management rules are strict but that is a good thing. It keeps you disciplined. Consistent profits every month so far."</div><div class="t-name">Marcus T.</div><div class="t-country">UK · Partner since Sep 2025</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to start trading?</h2>
+    <p>Spots are limited each month. Apply today, complete training, and start earning your share of the markets.</p>
+    <div class="hero-btns">
+      <a href="apply.html" class="btn-white">Apply now →</a>
+      <a href="pricing.html" class="btn-ghost">Compare tiers</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">APEX<span>-NG</span></div>
+        <div class="footer-tagline">Proprietary trading firm. Trade global markets from home. Three flexible partner paths.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Partnership</h4>
+        <a href="pricing.html">Partner tiers</a>
+        <a href="apply.html">Apply now</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="services.html">Prop firm ownership</a>
+        <a href="signals.html">Signal services</a>
+        <a href="contact.html">Consultation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About APEX-NG</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-disclaimer">Risk disclosure: Trading financial instruments involves significant risk and may not be suitable for all individuals. Past performance is not indicative of future results. Registration fees are non-refundable once onboarding commences. APEX-NG trades its own proprietary capital only and does not manage third-party client funds.</div>
+    <div class="footer-bottom">
+      <span>© 2026 APEX-NG. All rights reserved.</span>
+      <span>team@apex-ng.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>
